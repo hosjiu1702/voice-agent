@@ -1,0 +1,31 @@
+[project]
+name = "voice-agent"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "ipython>=8.39.0",
+    "modal>=1.2.6",
+    "numpy>=2.2.6",
+    "pytest>=9.2.0",
+    "requests>=2.32.5",
+    "torch==2.14.1",
+    "torchaudio>=2.11.1",
+    "torchcodec==0.17.0",
+    "tqdm>=4.70.1",
+]
+
+[tool.uv.build-backend]
+module-name = "src"
+module-root = ""
+
+[tool.uv]
+package = true
+
+[build-system]
+requires = ["uv_build"]
+build-backend = "uv_build"
+
+[project.scripts]
+mu_law_test = "src.voice.tokenizers.mu_law:sanity_test"
