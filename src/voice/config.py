@@ -16,6 +16,4 @@ logging.basicConfig(
 )
 
 logger = logging.getLogger(__name__)
-
 logger.info(f"PROJECT_ROOT_PATH: {PROJECT_ROOT_PATH}")
-

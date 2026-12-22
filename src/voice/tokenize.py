@@ -1,7 +1,16 @@
+from abc import ABC
 from src.voice.tokenizers.mu_law import MuLawEncoding
 import torchaudio
 from torch import Tensor
 
+
+# class BaseTokenizer(ABC):
+#     def __init__(self):
+#         pass
+
+#     def encode(self, x):
+#         """ Tokenize your input into discrete tokens """
+        
 
 class Tokenizer:
     def __init__(self, tokenizer: str = "mu-law", quantization_levels: int = 256):
