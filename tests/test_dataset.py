@@ -30,12 +30,12 @@ def test_libri_data_batch(datafile: str | Path):
     print("--- SANITY CHECK ---")
 
     def _my_collate_fn(batch):
-        PADDING = -1
-        MAX_LENGTH = 128
         pprint(f"Before type casting: \n{batch}")
-        tokens = [torch.tensor(e["tokens"]) for e in batch]
+        tokens = [torch.tensor(e["tokens"]).flatten() for e in batch]
         pprint(f"After type casting: \n{tokens}")
-        
+        tokens = torch.stack(tokens, dim=0)
+        print(f"FINAL SHAPE: {tokens.shape}")
+        return tokens
 
     libri_dataloader = DataLoader(
         dataset=libri_dataset,

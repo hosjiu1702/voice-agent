@@ -18,7 +18,7 @@ image = (
 @app.function(image=image, volumes={"/data": libri_volume}, timeout=300)
 def test_dataset():
     import subprocess
-    subprocess.run(["pytest", "-vs"], check=True, cwd="/root")
+    subprocess.run(["pytest", "-vs", "-k", "test_libri_data"], check=True, cwd="/root")
 
 
 @app.function(image=image, volumes={"/data": libri_volume}, timeout=3 * MINUTES)

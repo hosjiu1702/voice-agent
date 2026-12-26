@@ -1,7 +1,7 @@
 # This should be an implementation of language model based vocoder.
 # Initially, WaveNet (Oord et al 2018) is my choice but to
 # get better what state-of-the-art models is currently
-# I think of using Language Model for TTS is a more good to go
+# I think of using Language Model for TTS is a more good to go optionß
 # as in AudioLM (Borsos et al 2023).
 
 
